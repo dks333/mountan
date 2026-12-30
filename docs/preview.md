@@ -74,7 +74,7 @@ To open the app again from the start, press "Start again" under "Activity".
 
 The preview checks the open app in seven situations. It finds text that overflows or is hard to read, controls without a name, crashes, and content that an AI tool would block. It also warns you about views over 4 MB, with their largest packages, and about WebAssembly, which not every AI tool has to allow.
 
-They are under "Problems" in the panel, and each one links to the situation where it appears. The tree shows the number of problems next to each app.
+They are under "Problems" in the panel, and each one links to the situation where it appears. The list on the left shows the number of problems next to each app.
 
 To check every app at once, for example in CI, run this command. It needs Chrome, and it fails when it finds an error.
 
