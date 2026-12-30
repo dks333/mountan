@@ -36,6 +36,15 @@ test("a copied prompt is counted with where the visitor came from", async () => 
   });
 });
 
+test("a visit is counted with the ref of the link", async () => {
+  expect(await post(JSON.stringify({ event: "visit", from: "ref:x" }))).toEqual(
+    {
+      status: 204,
+      points: [{ indexes: ["visit"], blobs: ["visit", "ref:x", "US"] }],
+    },
+  );
+});
+
 test("an error keeps its kind and place, and drops everything else", async () => {
   const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
   await post(

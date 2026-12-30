@@ -29,7 +29,7 @@ export async function receive(request: Request, events?: Events) {
   }
 
   const event = field(said, "event");
-  if (event === "copy_prompt") {
+  if (event === "copy_prompt" || event === "visit") {
     events?.writeDataPoint({
       indexes: [event],
       blobs: [

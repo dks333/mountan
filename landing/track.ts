@@ -4,17 +4,27 @@ const send = (body: object) => {
   navigator.sendBeacon("/events", JSON.stringify(body));
 };
 
-const cameFrom = () => {
+const referrer = () => {
   try {
-    const { host } = new URL(document.referrer);
-    return host === location.host ? "" : host;
+    return new URL(document.referrer).host;
   } catch {
     return "";
   }
 };
 
+const cameFrom = () => {
+  const ref = new URLSearchParams(location.search).get("ref");
+  if (ref) return `ref:${ref}`;
+  const host = referrer();
+  return host === location.host ? "" : host;
+};
+
 export function track(event: "copy_prompt") {
   send({ event, from: cameFrom() });
+}
+
+export function countVisit() {
+  if (referrer() !== location.host) send({ event: "visit", from: cameFrom() });
 }
 
 export function reportErrors() {
