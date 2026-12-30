@@ -57,6 +57,8 @@
     "example": "pnpm build && node dist/cli.js build --dir examples/mcp-apps && tsx examples/server.ts",
     "landing": "pnpm build && node landing/build.mjs && vite preview landing",
     "landing:build": "pnpm build && node landing/build.mjs",
+    "landing:check": "landing/check.sh",
+    "landing:deploy": "pnpm dlx wrangler@4.176.2 deploy -c landing/wrangler.jsonc",
     "docs:dev": "cd docs && pnpm dlx mint@4.3.206 dev",
     "docs:check": "cd docs && pnpm dlx mint@4.3.206 validate --no-build && pnpm dlx mint@4.3.206 broken-links",
     "test": "pnpm build && vitest run --project unit",

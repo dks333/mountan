@@ -67,6 +67,7 @@ pnpm test:package
 - `pnpm test` also builds the examples, which `pnpm typecheck` and `pnpm lint` need in a fresh clone.
 - `pnpm test:package` rebuilds `dist`, so run it alone. It fails when the package is larger than 460,000 bytes.
 - A new `version` in `package.json` on `main` publishes to npm.
+- A push to `main` also updates https://mountan.dev. Cloudflare runs `pnpm landing:check`, and `pnpm landing:deploy` only if every check passes. Do not deploy by hand.
 
 ## Writing
 
