@@ -15,7 +15,7 @@ concurrency:
 jobs:
   version:
     name: Look for a new version
-    if: github.ref == 'refs/heads/main' && github.repository == 'dks333/hosted-mcp-apps'
+    if: github.ref == 'refs/heads/main' && github.repository == 'dks333/mountan'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
