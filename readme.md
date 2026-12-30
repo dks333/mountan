@@ -1,8 +1,30 @@
-# Mountan
+<p>
+  <a href="https://mountan.dev">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://mountan.dev/docs/readme/banner-dark.png" />
+      <img src="https://mountan.dev/docs/readme/banner-light.png" alt="Mountan. Put your product inside the AI chat. A question about an API is answered with a traffic chart in the chat." width="100%" />
+    </picture>
+  </a>
+</p>
+
+[Website](https://mountan.dev) · [Docs](https://mountan.dev/docs) · [npm](https://www.npmjs.com/package/mountan) · [X](https://x.com/kaishan_ding)
 
 Give the tools of your MCP server a view. You write it in React, with your own components. It opens inside ChatGPT, Claude, Codex, VS Code and other AI tools that show MCP Apps.
 
 Mountan bundles the view, previews it without an AI tool, and attaches it to your server. Your server, sign-in and hosting stay yours.
+
+<p>
+  <a href="https://mountan.dev/docs/client-compatibility">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://mountan.dev/docs/readme/tools-dark.png" />
+      <img src="https://mountan.dev/docs/readme/tools-light.png" alt="Opens in ChatGPT, Claude, Codex, VS Code, T3 Code, Grok Build, Microsoft 365 and Orca" width="100%" />
+    </picture>
+  </a>
+</p>
+
+Some of them show views only in certain versions. See [what each AI tool shows](https://mountan.dev/docs/client-compatibility).
+
+## Get started
 
 ```sh
 npm install -D mountan
@@ -10,6 +32,15 @@ npx mountan dev
 ```
 
 The first time, Claude Code or Codex can read your product, suggest apps and build the one you pick, or you start from an example. After that it opens a preview that updates when you save.
+
+<p>
+  <a href="https://mountan.dev/docs/preview">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://mountan.dev/docs/readme/preview-dark.png" />
+      <img src="https://mountan.dev/docs/readme/preview-light.png" alt="The local preview: the list of apps on the left, and the Team usage app with one member over the limit" width="100%" />
+    </picture>
+  </a>
+</p>
 
 Needs Node.js 22.13 and React 18, or newer.
 
