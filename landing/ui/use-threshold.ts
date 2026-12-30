@@ -36,10 +36,10 @@ export function useThreshold(
     onValueChange,
   }: ThresholdProps,
   orientation: "horizontal" | "vertical",
-  valueAt: (client: number) => number,
+  valueDelta: (pixels: number) => number,
   hold: (on: boolean) => void,
 ) {
-  const offset = useRef(0);
+  const start = useRef(0);
   const before = useRef(value);
   const [byPointer, setByPointer] = useState(false);
   const upright = orientation === "vertical";
@@ -53,7 +53,8 @@ export function useThreshold(
   };
 
   const drag = (event: { clientX: number; clientY: number }) => {
-    put(valueAt((upright ? event.clientY : event.clientX) - offset.current));
+    const position = upright ? event.clientY : event.clientX;
+    put(before.current + valueDelta(position - start.current));
   };
 
   const follow = useDrag({
@@ -94,10 +95,7 @@ export function useThreshold(
       event.stopPropagation();
       setByPointer(true);
       event.currentTarget.focus({ preventScroll: true });
-      const box = event.currentTarget.getBoundingClientRect();
-      offset.current = upright
-        ? event.clientY - (box.top + box.height / 2)
-        : event.clientX - (box.left + box.width / 2);
+      start.current = upright ? event.clientY : event.clientX;
       before.current = value;
       hold(true);
       follow();

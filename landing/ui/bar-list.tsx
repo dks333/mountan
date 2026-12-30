@@ -17,7 +17,7 @@ type Scale = {
   width: number;
   share: (value: number) => number;
   lines: readonly number[];
-  valueAt: (clientX: number) => number;
+  valueDelta: (pixels: number) => number;
   hold: (on: boolean) => void;
 };
 
@@ -67,10 +67,7 @@ function BarList({
         width,
         share,
         lines: limit === undefined ? include : [...include, limit],
-        valueAt: (clientX) => {
-          const box = ref.current?.getBoundingClientRect();
-          return box?.width ? ((clientX - box.left) / box.width) * top : 0;
-        },
+        valueDelta: (pixels) => (width ? (pixels / width) * top : 0),
         hold: (on) => {
           setHeld(on ? top : null);
         },
@@ -81,7 +78,7 @@ function BarList({
         aria-label={label}
         data-slot="bar-list"
         className={cn(
-          "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 text-sm has-data-[slot=bar-list-line]:pt-8",
+          "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 text-sm select-none [-webkit-touch-callout:none] has-data-[slot=bar-list-line]:pt-8",
           className,
         )}
         {...props}
@@ -167,7 +164,7 @@ function BarListBar({
       </span>
       <span
         ref={text}
-        className="relative z-6 max-w-full truncate px-2.5"
+        className="pointer-events-none relative z-6 max-w-full truncate px-2.5"
         style={{ marginLeft: Math.max(0, Math.min(start, width - need)) }}
       >
         {name}
@@ -218,23 +215,23 @@ function BarListReference({
 
 function BarListThreshold(props: ThresholdProps) {
   const { className, value, valueText, disabled } = props;
-  const { share, width, valueAt, hold } = useScale();
-  const slider = useThreshold(props, "horizontal", valueAt, hold);
+  const { share, width, valueDelta, hold } = useScale();
+  const slider = useThreshold(props, "horizontal", valueDelta, hold);
   return (
     <>
       <div
         {...slider}
         data-slot="bar-list-line"
         className={cn(
-          "peer absolute -top-7 bottom-0 z-5 w-6 touch-none outline-none",
+          "peer absolute -top-7 bottom-0 z-5 w-6 -translate-x-1/2 touch-none outline-none pointer-coarse:w-11",
           disabled
             ? "pointer-events-none"
             : "pointer-events-auto cursor-ew-resize",
           className,
         )}
-        style={{ left: Math.round(share(value) * width) - 12 }}
+        style={{ left: Math.round(share(value) * width) }}
       >
-        <span className="absolute top-6 bottom-0 left-[11.25px] w-[1.5px] bg-foreground" />
+        <span className="absolute top-6 bottom-0 left-1/2 w-[1.5px] -translate-x-1/2 bg-foreground" />
       </div>
       <span
         aria-hidden

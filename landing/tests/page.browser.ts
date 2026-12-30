@@ -122,6 +122,48 @@ test("the tabs at the top open working apps", async () => {
   await page.getByText("set the limit to 310").waitFor();
 });
 
+test("dragging the limit on mobile keeps the chart unselected and the card steady", async () => {
+  page = await open(430, 932);
+  const touch = await page.context().newCDPSession(page);
+  await touch.send("Emulation.setTouchEmulationEnabled", { enabled: true });
+  await page.getByRole("tab", { name: "Settings" }).click();
+  const frame = page.getByRole("tabpanel").locator("iframe");
+  const app = frame.contentFrame();
+  const slider = app.getByRole("slider", { name: "Limit" });
+  await slider.waitFor();
+  await frame.scrollIntoViewIfNeeded();
+  await still(frame);
+  const box = await slider.boundingBox();
+  if (!box) throw new Error("The limit line is missing");
+
+  const height = () => app.getByRole("main").evaluate((el) => el.clientHeight);
+
+  const before = await height();
+  const x = box.x + box.width / 2;
+  const y = box.y + 12;
+  await touch.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [{ x, y }],
+  });
+  await touch.send("Input.dispatchTouchEvent", {
+    type: "touchMove",
+    touchPoints: [{ x: x + 140, y }],
+  });
+  await expect
+    .poll(async () => Number(await slider.getAttribute("aria-valuenow")))
+    .toBeGreaterThan(740);
+  expect(await height()).toBe(before);
+  expect(
+    await app
+      .getByText("scraper-9")
+      .evaluate((el) => getComputedStyle(el).userSelect),
+  ).toBe("none");
+  await touch.send("Input.dispatchTouchEvent", {
+    type: "touchEnd",
+    touchPoints: [],
+  });
+});
+
 test("every time range in the examples has data of its own", async () => {
   page = await open();
   const traffic = region(/^Show people/)

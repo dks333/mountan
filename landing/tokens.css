@@ -28,6 +28,9 @@
   --ui-font-mono: "Geist Mono", ui-monospace, monospace;
   --ui-radius: 8px;
 }
+[data-look="preview"] {
+  --ui-ring: inherit;
+}
 [data-theme="light"] {
   color-scheme: light;
 }

@@ -2,7 +2,7 @@ import { defineApp } from "mountan";
 import { App, Title, useSession } from "mountan/react";
 import { useState } from "react";
 import { BarList, BarListReference, BarListThreshold } from "../ui/bar-list.js";
-import { Save, Stat, Stats } from "../ui/parts.js";
+import { Save, Stat } from "../ui/parts.js";
 import "./theme.css";
 
 export const app = defineApp({
@@ -86,7 +86,7 @@ function Limit() {
           />
         </BarList>
       </section>
-      <Stats>
+      <div className="flex flex-col gap-x-12 gap-y-3 min-[24rem]:flex-row">
         <Stat
           label="Clients over the limit"
           value={over(limit)}
@@ -97,7 +97,7 @@ function Limit() {
           value={blocked(limit)}
           before={blocked(before)}
         />
-      </Stats>
+      </div>
       <Save
         label="Apply limit"
         changed={changed}
