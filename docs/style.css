@@ -1,0 +1,60 @@
+@font-face {
+  font-family: "Geist Mono";
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://mountan.dev/docs/fonts/geist-mono.woff2") format("woff2");
+}
+
+:root {
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --mint-background: #ffffff;
+  --mint-foreground: #262626;
+  --mint-token-comment: #767676;
+  --mint-token-constant: #93591a;
+  --mint-token-function: #7d44a6;
+  --mint-token-keyword: #9a3b6c;
+  --mint-token-link: #262626;
+  --mint-token-parameter: #262626;
+  --mint-token-punctuation: #767676;
+  --mint-token-string: #3f7142;
+  --mint-token-string-expression: #3f7142;
+}
+
+.dark {
+  --mint-background: #141414;
+  --mint-foreground: #dedede;
+  --mint-token-comment: #8f8f8f;
+  --mint-token-constant: #e0b27a;
+  --mint-token-function: #cda8ee;
+  --mint-token-keyword: #e79abf;
+  --mint-token-link: #dedede;
+  --mint-token-parameter: #dedede;
+  --mint-token-punctuation: #8f8f8f;
+  --mint-token-string: #9ccb98;
+  --mint-token-string-expression: #9ccb98;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.03em;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+td:first-child code {
+  white-space: nowrap;
+}
+
+[data-component-item="field-header"] [data-component-item="badge"] {
+  color: inherit;
+  background: rgb(128 128 128 / 0.16);
+}
+
+[data-layout-item="powered-by"],
+footer:not(:has(a:not([data-layout-item="powered-by"]))) {
+  display: none;
+}

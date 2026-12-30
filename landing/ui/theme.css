@@ -1,0 +1,112 @@
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.375rem;
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.625rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2.125rem;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@theme inline {
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-background: var(--ui-background);
+  --color-foreground: var(--ui-foreground);
+  --color-popover: var(--ui-popover);
+  --color-popover-foreground: var(--ui-foreground);
+  --color-primary: var(--ui-primary);
+  --color-primary-foreground: var(--ui-primary-foreground);
+  --color-muted: var(--ui-muted);
+  --color-muted-foreground: var(--ui-muted-foreground);
+  --color-accent: var(--ui-accent);
+  --color-selected: var(--ui-selected);
+  --color-raised: var(--ui-raised);
+  --color-border: var(--ui-border);
+  --color-input: var(--ui-input);
+  --color-ring: var(--ui-ring);
+  --color-destructive: var(--ui-destructive);
+  --color-series-1: var(--ui-series-1);
+
+  --font-sans: var(--ui-font);
+  --font-mono: var(--ui-font-mono);
+
+  --radius-sm: calc(var(--ui-radius) * 0.6);
+  --radius-md: var(--ui-radius);
+  --radius-lg: calc(var(--ui-radius) * 1.6);
+
+  --shadow-raised: 0 0 0 0.5px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.1);
+  --shadow-overlay:
+    0 0 0 1px var(--ui-border), 0 2px 6px rgb(0 0 0 / 0.06),
+    0 12px 32px -8px rgb(0 0 0 / 0.2);
+}
+
+@layer base {
+  * {
+    border-color: var(--ui-border);
+  }
+  body {
+    font-family: var(--ui-font);
+    font-size: 0.875rem;
+    line-height: 1.375rem;
+    color: var(--ui-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ui-ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in srgb, currentColor 22%, transparent);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  @media (forced-colors: active) {
+    :root {
+      forced-color-adjust: none;
+      --ui-background: Canvas !important;
+      --ui-popover: Canvas !important;
+      --ui-foreground: CanvasText !important;
+      --ui-muted: color-mix(in srgb, CanvasText 14%, Canvas) !important;
+      --ui-muted-foreground: CanvasText !important;
+      --ui-selected: color-mix(in srgb, CanvasText 36%, Canvas) !important;
+      --ui-raised: color-mix(in srgb, CanvasText 36%, Canvas) !important;
+      --ui-border: color-mix(in srgb, CanvasText 60%, Canvas) !important;
+      --ui-input: color-mix(in srgb, CanvasText 50%, Canvas) !important;
+      --ui-primary: CanvasText !important;
+      --ui-primary-foreground: Canvas !important;
+      --ui-ring: Highlight !important;
+      --ui-series-1: CanvasText !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@utility focus-inset {
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}

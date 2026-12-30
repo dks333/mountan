@@ -1,0 +1,125 @@
+{
+  "name": "mountan",
+  "version": "0.10.2",
+  "description": "React views for the tools of your own MCP server, with a local preview",
+  "keywords": [
+    "mcp",
+    "mcp-apps",
+    "model-context-protocol",
+    "react",
+    "chatgpt",
+    "claude",
+    "codex",
+    "cli"
+  ],
+  "homepage": "https://mountan.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dks333/mountan.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "mountan": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "PROMPT.md",
+    "guide",
+    "examples/mcp-apps/team-usage.tsx",
+    "examples/mcp-apps/styles.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types/define.d.ts",
+      "default": "./dist/define.js"
+    },
+    "./react": {
+      "types": "./dist/types/view/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./server": {
+      "types": "./dist/types/server/attach.d.ts",
+      "default": "./dist/server.js"
+    }
+  },
+  "sideEffects": [
+    "./dist/cli.js",
+    "./dist/react.js"
+  ],
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/types.mjs",
+    "dev": "pnpm build && node dist/cli.js dev --dir examples/mcp-apps",
+    "example": "pnpm build && node dist/cli.js build --dir examples/mcp-apps && tsx examples/server.ts",
+    "landing": "pnpm build && node landing/build.mjs && vite preview landing",
+    "landing:build": "pnpm build && node landing/build.mjs",
+    "docs:dev": "cd docs && pnpm dlx mint@4.3.206 dev",
+    "docs:check": "cd docs && pnpm dlx mint@4.3.206 validate --no-build && pnpm dlx mint@4.3.206 broken-links",
+    "test": "pnpm build && vitest run --project unit",
+    "test:browser": "pnpm build && vitest run --project browser",
+    "test:package": "vitest run --project package",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "devDependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@eslint/js": "^9.39.5",
+    "@fontsource-variable/inter": "6.0.0",
+    "@fontsource/geist-mono": "6.0.0",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "@stylistic/eslint-plugin": "^6.1.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "eslint": "^9.39.5",
+    "launch-editor": "^3.0.0",
+    "lucide-react": "^1.96.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "subset-font": "2.10.0",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

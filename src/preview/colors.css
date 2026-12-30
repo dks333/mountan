@@ -1,0 +1,38 @@
+:root,
+[data-look="preview"] {
+  color-scheme: light dark;
+
+  --ui-background: light-dark(#fcfbf8, #1c1b19);
+  --ui-ground: light-dark(#efece5, #131211);
+  --ui-popover: light-dark(#fffefb, #262522);
+  --ui-foreground: light-dark(#1d1b16, #f3f0e8);
+  --ui-muted: light-dark(#f2efe8, #292723);
+  --ui-muted-foreground: light-dark(#6a6558, #a39d90);
+  --ui-accent: light-dark(#f2efe8, #292723);
+  --ui-selected: light-dark(#e9e5db, #35322d);
+  --ui-raised: light-dark(#fffefb, #45413a);
+  --ui-border: light-dark(#1d1b161a, #f3f0e81a);
+  --ui-input: light-dark(#cfc9bb, #4a463e);
+  --ui-primary: light-dark(#1d1b16, #f3f0e8);
+  --ui-primary-foreground: light-dark(#fcfbf8, #1c1b19);
+  --ui-scroll-shadow: light-dark(#1d1b161f, #00000085);
+  --ui-send: light-dark(#fffefb, #f3f0e8);
+  --ui-send-hover: light-dark(#f2efe8, #dcd9d2);
+  --ui-send-foreground: light-dark(#1d1b16, #1c1b19);
+  --ui-send-border: light-dark(#cfc9bb, #f3f0e800);
+  --ui-ring: light-dark(#1d1b16b3, #f3f0e8b3);
+
+  --ui-field: light-dark(#fffefc, #171614);
+  --ui-code-key: light-dark(#1d1b16, #f3f0e8);
+  --ui-code-string: light-dark(#4b6a2c, #b4ca88);
+  --ui-code-number: light-dark(#a5480f, #e9a46f);
+  --ui-code-word: light-dark(#7a4a96, #c5a5e0);
+
+  --ui-good: light-dark(#008236, #4ade80);
+  --ui-warn: light-dark(#a14a08, #fbbf24);
+  --ui-destructive: light-dark(#dc2626, #f87171);
+
+  --ui-font: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --ui-font-mono: "Geist Mono", ui-monospace, monospace;
+  --ui-radius: 8px;
+}

@@ -1,0 +1,21 @@
+@layer reset, theme, base, mountan;
+
+@layer mountan {
+  [data-mountan="app"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 16px;
+  }
+  [data-mountan="title"] {
+    margin: 0;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 500;
+  }
+  [data-mountan="message"] {
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: light-dark(#c4281d, #ff8a80);
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "luma",
+  "version": 2,
+  "name": "Mountan",
+  "description": "Give the tools of your MCP server a view, built with your own React components.",
+  "colors": {
+    "primary": "#171717",
+    "light": "#ececec",
+    "dark": "#171717"
+  },
+  "background": {
+    "color": {
+      "light": "#f7f7f7",
+      "dark": "#0c0c0c"
+    }
+  },
+  "favicon": "/favicon.svg",
+  "logo": {
+    "light": "/logo-light.svg",
+    "dark": "/logo-dark.svg",
+    "href": "https://mountan.dev"
+  },
+  "fonts": {
+    "family": "Geist",
+    "source": "https://mountan.dev/docs/fonts/geist.woff2",
+    "format": "woff2"
+  },
+  "icons": {
+    "library": "lucide"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get started",
+        "pages": ["index", "prompts"]
+      },
+      {
+        "group": "Build a view",
+        "pages": ["apps", "own-server", "preview"]
+      },
+      {
+        "group": "Reference",
+        "pages": ["reference", "client-compatibility"]
+      }
+    ]
+  },
+  "styling": {
+    "codeblocks": {
+      "theme": {
+        "light": "css-variables",
+        "dark": "css-variables"
+      }
+    }
+  },
+  "contextual": {
+    "options": ["copy", "view"]
+  },
+  "redirects": [
+    {
+      "source": "/custom-views",
+      "destination": "/apps"
+    },
+    {
+      "source": "/components",
+      "destination": "/apps"
+    },
+    {
+      "source": "/components/:slug*",
+      "destination": "/apps"
+    },
+    {
+      "source": "/templates",
+      "destination": "/apps"
+    },
+    {
+      "source": "/templates/:slug*",
+      "destination": "/apps"
+    },
+    {
+      "source": "/project",
+      "destination": "/apps"
+    },
+    {
+      "source": "/commands",
+      "destination": "/reference"
+    },
+    {
+      "source": "/access",
+      "destination": "/own-server"
+    },
+    {
+      "source": "/safety",
+      "destination": "/own-server"
+    },
+    {
+      "source": "/going-live",
+      "destination": "/own-server"
+    },
+    {
+      "source": "/add-to-tool",
+      "destination": "/own-server"
+    },
+    {
+      "source": "/manage",
+      "destination": "/own-server"
+    }
+  ]
+}

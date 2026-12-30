@@ -1,0 +1,74 @@
+---
+title: Get started with Mountan
+sidebarTitle: Quickstart
+description: Create your first MCP App with one command, change it, and give it to a tool of your own MCP server. An MCP App is a small screen that opens inside an AI tool.
+---
+
+Mountan gives the tools of your MCP server a view. You write the view in React, with your own components. It opens inside AI tools such as ChatGPT, Claude and VS Code.
+
+For example, someone asks why their team keeps hitting its limit. Your tool answers with the numbers, and your view draws them in the chat. They drag the limit, see who still goes over it, and press **Set limit**.
+
+Mountan does three things: it bundles the view, previews it without an AI tool, and attaches it to your server. Your server stays yours, with your own data, sign-in and hosting.
+
+## Before you start
+
+- Node.js 22.13 or newer
+- React 18 or newer in your project
+- Google Chrome, for the last step
+
+## Create your first app
+
+<Steps>
+  <Step title="Add the package">
+    Run this command in your product's folder:
+
+    ```sh inline
+    npm install -D mountan
+    ```
+
+    This is enough to preview and build. If your server will import `mountan/server`, [install it as a regular dependency](/own-server#attach-the-view).
+
+  </Step>
+  <Step title="Start the preview">
+    ```sh inline
+    npx mountan dev
+    ```
+
+    The first time, the command asks how you want to start. Choose `3` to get a small example in a new `mcp-apps` folder. The preview then opens in your browser.
+
+    <Note>
+      To let Claude Code or Codex read your product, suggest apps and build one, choose `1` or `2`.
+    </Note>
+
+  </Step>
+  <Step title="Change the app">
+    Open `mcp-apps/team-usage.tsx`, change a label and save the file. The preview updates by itself.
+  </Step>
+  <Step title="Check the app">
+    Run this command to open every app in every state:
+
+    ```sh inline
+    npx mountan dev --check
+    ```
+
+    The check lists text that overflows, low contrast, controls without a name, and crashes.
+
+  </Step>
+</Steps>
+
+## Next steps
+
+<Columns cols={2}>
+  <Card title="Build a view" icon="file-code" href="/apps">
+    Show the result of a tool, and let people change something.
+  </Card>
+  <Card title="Attach it to your server" icon="plug" href="/own-server">
+    Import the bundled view where you register the tool.
+  </Card>
+  <Card title="Preview and check" icon="monitor" href="/preview">
+    See the view in each AI tool, and when things go wrong.
+  </Card>
+  <Card title="Let your agent build it" icon="message-square" href="/prompts">
+    Copy a prompt for your coding agent.
+  </Card>
+</Columns>

@@ -1,0 +1,217 @@
+@import "tailwindcss" source(none);
+@import "./ui/theme.css";
+@import "../src/preview/colors.css" layer(base);
+@import "./tokens.css" layer(base);
+@source "./{parts,sections,apps,ui}/*.{ts,tsx}";
+@source "./*.tsx";
+@source "../src/preview/ui/toggle-group.tsx";
+@source "../src/preview/ui/lib";
+
+@font-face {
+  font-family: "Geist";
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../docs/fonts/geist.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../docs/fonts/geist-mono.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter Variable";
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+    format("woff2");
+}
+
+@property --dark {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@theme {
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --breakpoint-tab: 50.625rem;
+  --breakpoint-desk: 75rem;
+  --font-nav: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: linear(
+    0,
+    0.0246,
+    0.0865,
+    0.1711,
+    0.2674,
+    0.3673,
+    0.465,
+    0.5567,
+    0.64,
+    0.7137,
+    0.7775,
+    0.8315,
+    0.8763,
+    0.9127,
+    0.9417,
+    0.9643,
+    0.9814,
+    0.994,
+    1.0029,
+    1.0089,
+    1.0125,
+    1.012,
+    1.006,
+    1
+  );
+
+  --shadow-control: 0 4px 4px 0 #1717170a;
+  --shadow-product:
+    0 7px 7px #0000000a, 0 26px 13px #00000008, 0 59px 17.5px #00000005,
+    0 105px 21px #00000003;
+  --shadow-menu:
+    0 0 0 1px var(--hairline), 0 4px 6px -1px #17171714,
+    0 2px 4px -2px #1717171a;
+
+  --animate-load: load 6s linear;
+
+  @keyframes load {
+    from {
+      scale: 0 1;
+    }
+  }
+}
+
+@theme inline {
+  --color-page: var(--ui-background);
+  --color-ink: var(--ui-foreground);
+  --color-card: var(--ui-popover);
+  --color-rail: var(--rail);
+  --color-sheet: var(--sheet);
+  --color-lift: var(--lift);
+  --color-bubble: var(--bubble);
+  --color-wire: var(--wire);
+  --color-ground: var(--ui-ground);
+}
+
+@utility rule {
+  position: absolute;
+  left: 50%;
+  width: 200vw;
+  height: 1px;
+  translate: -50% 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent calc(50% - max(50vw, 720px)),
+    var(--ui-border) calc(50% - 624px),
+    var(--ui-border) calc(50% + 624px),
+    transparent calc(50% + max(50vw, 720px))
+  );
+}
+@utility title-1 {
+  font-size: min(40px, 9vw);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 520;
+  @variant tab {
+    font-size: 48px;
+    line-height: 43.2px;
+  }
+  @variant desk {
+    font-size: 64px;
+    line-height: 61.6px;
+  }
+}
+@utility title-2 {
+  font-size: 32px;
+  line-height: 33.6px;
+  letter-spacing: -0.03em;
+  font-weight: 520;
+  @variant tab {
+    font-size: 40px;
+    line-height: 42px;
+  }
+  @variant desk {
+    font-size: 48px;
+    line-height: 50.4px;
+  }
+}
+@utility title-3 {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  font-weight: 520;
+}
+@utility copy {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.0125em;
+  font-weight: 420;
+  color: color-mix(in srgb, var(--ui-foreground) 65%, transparent);
+}
+@utility link {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  font-weight: 520;
+  text-decoration: underline;
+  text-decoration-color: color-mix(
+    in srgb,
+    var(--ui-foreground) 25%,
+    transparent
+  );
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 200ms;
+  .group\/more:hover &,
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+@utility edge {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(light-dark(#fdfdfd, #222222) 0 0) padding-box,
+    linear-gradient(
+        180deg,
+        light-dark(#9d9d9d1f, #ffffff2e),
+        light-dark(#0000001f, #ffffff14)
+      )
+      border-box;
+}
+@utility scaled {
+  @media (min-width: 1200px) and (max-width: 1439.98px) {
+    zoom: tan(atan2(100vw, 1440px));
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+  body {
+    background: var(--ui-background);
+    font-size: 16px;
+    line-height: 22.4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    forced-color-adjust: auto;
+  }
+  h1,
+  [data-slot="button"] {
+    forced-color-adjust: none;
+  }
+}

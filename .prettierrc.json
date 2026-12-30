@@ -1,0 +1,19 @@
+{
+  "plugins": ["prettier-plugin-tailwindcss"],
+  "tailwindFunctions": ["cn", "cva"],
+  "tailwindStylesheet": "./landing/landing.css",
+  "overrides": [
+    {
+      "files": "src/preview/**",
+      "options": {
+        "tailwindStylesheet": "./src/preview/preview.css"
+      }
+    },
+    {
+      "files": "landing/mcp-apps/**",
+      "options": {
+        "tailwindStylesheet": "./landing/mcp-apps/theme.css"
+      }
+    }
+  ]
+}

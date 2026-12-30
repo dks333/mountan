@@ -1,0 +1,185 @@
+@import "tailwindcss" source(none);
+@import "./colors.css" layer(base);
+@source ".";
+
+@font-face {
+  font-family: "Inter Variable";
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-display: swap;
+  font-weight: 400;
+  src: url("../../node_modules/@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2")
+    format("woff2");
+}
+
+@layer base {
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+}
+
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.375rem;
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.625rem;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@theme inline {
+  --color-white: #fff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-background: var(--ui-background);
+  --color-foreground: var(--ui-foreground);
+  --color-ground: var(--ui-ground);
+  --color-popover: var(--ui-popover);
+  --color-popover-foreground: var(--ui-foreground);
+  --color-primary: var(--ui-primary);
+  --color-primary-foreground: var(--ui-primary-foreground);
+  --color-muted: var(--ui-muted);
+  --color-muted-foreground: var(--ui-muted-foreground);
+  --color-accent: var(--ui-accent);
+  --color-selected: var(--ui-selected);
+  --color-raised: var(--ui-raised);
+  --color-border: var(--ui-border);
+  --color-input: var(--ui-input);
+  --color-ring: var(--ui-ring);
+  --color-scroll-shadow: var(--ui-scroll-shadow);
+  --color-send: var(--ui-send);
+  --color-send-hover: var(--ui-send-hover);
+  --color-send-foreground: var(--ui-send-foreground);
+  --color-send-border: var(--ui-send-border);
+  --color-field: var(--ui-field);
+  --color-code-key: var(--ui-code-key);
+  --color-code-string: var(--ui-code-string);
+  --color-code-number: var(--ui-code-number);
+  --color-code-word: var(--ui-code-word);
+  --color-good: var(--ui-good);
+  --color-warn: var(--ui-warn);
+  --color-destructive: var(--ui-destructive);
+  --color-good-ink: color-mix(
+    in srgb,
+    var(--ui-good) 70%,
+    var(--ui-foreground)
+  );
+  --color-warn-ink: color-mix(
+    in srgb,
+    var(--ui-warn) 70%,
+    var(--ui-foreground)
+  );
+  --color-destructive-ink: color-mix(
+    in srgb,
+    var(--ui-destructive) 70%,
+    var(--ui-foreground)
+  );
+
+  --font-sans: var(--ui-font);
+  --font-mono: var(--ui-font-mono);
+
+  --radius-sm: calc(var(--ui-radius) * 0.6);
+  --radius-md: var(--ui-radius);
+  --radius-lg: calc(var(--ui-radius) * 1.6);
+  --radius-xl: calc(var(--ui-radius) * 2.25);
+
+  --shadow-raised: 0 0 0 0.5px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.1);
+  --shadow-overlay:
+    0 0 0 1px var(--ui-border), 0 2px 6px rgb(0 0 0 / 0.06),
+    0 12px 32px -8px rgb(0 0 0 / 0.2);
+}
+
+@layer base {
+  * {
+    border-color: var(--ui-border);
+  }
+  body {
+    background: var(--ui-background);
+    font-family: var(--ui-font);
+    font-size: 0.875rem;
+    line-height: 1.375rem;
+    color: var(--ui-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ui-ring);
+    outline-offset: 2px;
+  }
+  [data-switching],
+  [data-switching] *,
+  [data-switching] ::before,
+  [data-switching] ::after {
+    transition: none !important;
+  }
+  ::selection {
+    background: color-mix(in srgb, currentColor 22%, transparent);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  @media (forced-colors: active) {
+    :root {
+      forced-color-adjust: none;
+      --ui-background: Canvas !important;
+      --ui-ground: Canvas !important;
+      --ui-popover: Canvas !important;
+      --ui-foreground: CanvasText !important;
+      --ui-muted: color-mix(in srgb, CanvasText 14%, Canvas) !important;
+      --ui-muted-foreground: CanvasText !important;
+      --ui-selected: color-mix(in srgb, CanvasText 36%, Canvas) !important;
+      --ui-raised: color-mix(in srgb, CanvasText 36%, Canvas) !important;
+      --ui-border: color-mix(in srgb, CanvasText 60%, Canvas) !important;
+      --ui-input: color-mix(in srgb, CanvasText 50%, Canvas) !important;
+      --ui-primary: CanvasText !important;
+      --ui-primary-foreground: Canvas !important;
+      --ui-ring: Highlight !important;
+      --ui-field: Canvas !important;
+      --ui-send: ButtonFace !important;
+      --ui-send-hover: ButtonFace !important;
+      --ui-send-foreground: ButtonText !important;
+      --ui-send-border: ButtonText !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@utility focus-inset {
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+@utility mistake {
+  color: var(--ui-destructive);
+  text-decoration: underline wavy 1px;
+  text-underline-offset: 3px;
+}
