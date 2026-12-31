@@ -9,9 +9,9 @@
 
 [Website](https://mountan.dev) · [Docs](https://mountan.dev/docs) · [npm](https://www.npmjs.com/package/mountan) · [X](https://x.com/kaishan_ding)
 
-Give the tools of your MCP server a view. You write it in React, with your own components. It opens inside ChatGPT, Claude, Codex, VS Code and other AI tools that show MCP Apps.
+Mountan shows your React components inside ChatGPT, Claude and other AI chats. When the AI calls a tool on your MCP server, people get a chart, a form or a board they can use right there, not only text. The standard behind this is called MCP Apps.
 
-Mountan bundles the view, previews it without an AI tool, and attaches it to your server. Your server, sign-in and hosting stay yours.
+You write the component. Mountan previews it on your computer, bundles it and connects it to the tool. It hosts nothing, so your server and sign-in stay as they are.
 
 <p>
   <a href="https://mountan.dev/docs/client-compatibility">
@@ -22,7 +22,7 @@ Mountan bundles the view, previews it without an AI tool, and attaches it to you
   </a>
 </p>
 
-Some of them show views only in certain versions. See [what each AI tool shows](https://mountan.dev/docs/client-compatibility).
+Some of them show apps only in certain versions. See [what each AI tool shows](https://mountan.dev/docs/client-compatibility).
 
 ## Get started
 
@@ -44,7 +44,7 @@ The first time, Claude Code or Codex can read your product, suggest apps and bui
 
 Needs Node.js 22.13 and React 18, or newer.
 
-## Write a view
+## Write an app
 
 One file in `mcp-apps/` is one app:
 
@@ -102,7 +102,7 @@ npm install --save-prod mountan
 | --------------------- | ------------------------------------------------------------------ |
 | `mountan dev`         | Preview your apps, or help you make the first one                  |
 | `mountan dev --check` | Check every app for layout, contrast and crashes, without a window |
-| `mountan build`       | Write the views for your server                                    |
+| `mountan build`       | Bundle the apps for your server                                    |
 | `mountan --help`      | List everything else                                               |
 
 The documentation is at [mountan.dev/docs](https://mountan.dev/docs). The package also has `PROMPT.md` and `guide/`, which tell a coding agent how to choose and build an app.
