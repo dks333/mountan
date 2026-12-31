@@ -100,6 +100,18 @@ const drag = async (page, from, to) => {
   await page.mouse.up();
 };
 
+const pressInApp = async (control, key) => {
+  await expect
+    .poll(async () => {
+      await control.focus();
+      return control.evaluate(
+        (node) => document.hasFocus() && node === document.activeElement,
+      );
+    })
+    .toBe(true);
+  await control.press(key);
+};
+
 const center = async (l) => {
   const b = await l.boundingBox();
   return [b.x + b.width / 2, b.y + b.height / 2];
@@ -123,7 +135,7 @@ test("a change in the app calls the other tool and tells the agent", async () =>
   const { page, view, errors } = await visit("team-usage");
   await view.getByText("1,240 over the limit").waitFor();
   const limit = view.getByRole("slider");
-  await limit.press("End");
+  await pressInApp(limit, "End");
   await view.getByText("1,240", { exact: true }).waitFor();
   await view.getByRole("button", { name: "Set limit" }).click();
   await view.getByText("The limit is now 2,000").waitFor();
@@ -318,7 +330,7 @@ test("edits are saved to the file, computed data is not, and the panel hides", a
 test("the chart loads another range and follows the keyboard", async () => {
   const { page, view, errors } = await visit("failed-requests");
   await view.getByText("910 failed").waitFor();
-  await view.getByRole("slider", { name: "Time" }).press("ArrowLeft");
+  await pressInApp(view.getByRole("slider", { name: "Time" }), "ArrowLeft");
   await view.getByText("640 failed").waitFor();
   await view.getByRole("button", { name: "Ask what happened here" }).click();
   await openTab(page, "Activity");
@@ -424,7 +436,8 @@ test("every state at once, one state, every tool, and the width can be dragged",
   const app = page.locator("#app-frame");
   const view = app.frameLocator("iframe");
   const slider = view.getByRole("slider");
-  await slider.press("Home");
+  await pressInApp(slider, "Home");
+  assert.equal(await slider.inputValue(), "0");
   await still(page);
   const wide = (await app.boundingBox()).width;
   const grip = page.getByRole("separator", { name: "Right edge of the app" });
@@ -600,7 +613,7 @@ test("the canvas pans and zooms, also from on top of the app, and fits again", a
     .getByRole("button", { name: "Drag from anywhere", pressed: false })
     .waitFor();
   await hand.click();
-  await view.getByRole("slider").press("Escape");
+  await pressInApp(view.getByRole("slider"), "Escape");
   await page
     .getByRole("button", { name: "Drag from anywhere", pressed: false })
     .waitFor();
